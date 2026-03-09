@@ -1,0 +1,7 @@
+process_batch:
+- receive the list 
+- save in self.data
+
+
+filter_data
+- receive the list 
