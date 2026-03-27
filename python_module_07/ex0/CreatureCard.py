@@ -48,7 +48,7 @@ class CreatureCard(Card):
         # if target.health < 0:
         return {
             "attacker": self.name,
-            "target": target,
+            "target": target.name,
             "damage_dealt": self.attack,
             "combat_resolved": True
         }

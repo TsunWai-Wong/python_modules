@@ -28,7 +28,7 @@ if __name__ == "__main__":
     )
 
     dragon_id = platform.register_card(fire_dragon)
-    print(f"\n{fire_dragon.name}"
+    print(f"\n{fire_dragon.name} "
           f"(ID: {dragon_id}):\n"
           "- Interfaces: [Card, Combatable, Rankable]\n"
           f"- Rating: {fire_dragon.calculate_rating()}\n"
@@ -44,7 +44,7 @@ if __name__ == "__main__":
           )
 
     print("\nCreating tournament match...")
-    print(platform.create_match("dragon_001", "wizard_001"))
+    print(f'Match result: {platform.create_match("dragon_001", "wizard_001")}')
 
     print("\nTournament Leaderboard:")
     leaderbaord = platform.get_leaderboard()
@@ -52,7 +52,7 @@ if __name__ == "__main__":
     for entry in leaderbaord:
         print(f"{i}. {entry['name']}"
               f"- Rating: {entry['rating']} ({entry['record']})")
-    
+
     print("\nPlatform Report:")
     print(platform.generate_tournament_report())
 

@@ -7,7 +7,7 @@ from ex4.Rankable import Rankable
 class TournamentCard(Card, Combatable, Rankable):
     """class of a Tournament card"""
     def __init__(self: Self, name: str, cost: int, rarity: str,
-                 health: int, attack: int, defend: int, rating: int):
+                 health: int, attack: int, defend: int, rating: int) -> None:
         super().__init__(name, cost, rarity)
         if rating < 0:
             raise ValueError("error: rating must be non-negative")

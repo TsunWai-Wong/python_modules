@@ -46,10 +46,11 @@ class Deck():
         num_artifact = sum([1 for card in self.cards
                             if card.get_card_info()["type"] == "Artifact"])
         average_cost = sum([card.cost for card in self.cards]) / num_cards
+        rounded_avg_cost = int(average_cost * 10 + 0.5) / 10
         return {
             "total_cards": num_cards,
             "creatures": num_creature,
             "spells": num_spell,
             "artifacts": num_artifact,
-            "avg_cost": round(average_cost, 20)
+            "avg_cost": rounded_avg_cost
         }

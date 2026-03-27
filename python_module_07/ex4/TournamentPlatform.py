@@ -1,14 +1,15 @@
+from typing import Self
 from ex4.TournamentCard import TournamentCard
 
 
 class TournamentPlatform():
     """class of Tournament Platform"""
-    def __init__(self):
+    def __init__(self: Self) -> None:
         self.cards = {}
         self.matches_played = 0
         self._next_id = {}
 
-    def register_card(self, card: TournamentCard) -> str:
+    def register_card(self: Self, card: TournamentCard) -> str:
         """register card into the system"""
         if not isinstance(card, TournamentCard):
             raise TypeError("Only TournamentCard instances can be registered")
@@ -24,7 +25,7 @@ class TournamentPlatform():
         self.cards.update({id: card})
         return id
 
-    def create_match(self, card1_id: str, card2_id: str) -> dict:
+    def create_match(self: Self, card1_id: str, card2_id: str) -> dict:
         """create a match"""
         if card1_id not in self.cards or card2_id not in self.cards:
             raise ValueError("error: not all tournament cards are registered")
@@ -54,7 +55,7 @@ class TournamentPlatform():
             'winner_rating': winner_rating, 'loser_rating': losser_rating
             }
 
-    def get_leaderboard(self) -> list:
+    def get_leaderboard(self: Self) -> list:
         """get the leaderboard"""
         result = []
         ordered_list = sorted(self.cards.values(),
@@ -70,7 +71,7 @@ class TournamentPlatform():
             )
         return result
 
-    def generate_tournament_report(self) -> dict:
+    def generate_tournament_report(self: Self) -> dict:
         """generate a report """
         num_cards = len(self.cards)
         if num_cards == 0:
