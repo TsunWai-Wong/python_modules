@@ -26,7 +26,7 @@ class CreatureCard(Card):
             raise ValueError("Error: current mana is not available"
                              " in game state")
         if not self.is_playable(current_mana):
-            return {"error": "current mana is not enough"}
+            raise ValueError("error: current mana is not enough")
 
         game_state["current_mana"] -= self.cost
         game_state.setdefault("battlefield", [])
@@ -44,8 +44,6 @@ class CreatureCard(Card):
             raise Exception("Error: the target must be a "
                             "creature card")
         target.health -= self.attack
-        # will it die?
-        # if target.health < 0:
         return {
             "attacker": self.name,
             "target": target.name,

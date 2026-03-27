@@ -13,11 +13,11 @@ class EliteCard(Card, Combatable, Magical):
                  ) -> None:
         super().__init__(name, cost, rarity)
         if not isinstance(health, int) or health < 0:
-            return {"error": "health must be an positive integer"}
+            raise ValueError("error: health must be an positive integer")
         if not isinstance(attack, int) or attack < 0:
-            return {"error": "attack must be an positive integer"}
+            raise ValueError("error: attack must be an positive integer")
         if not isinstance(defense, int) or defense < 0:
-            return {"error": "defense must be an integer"}
+            raise ValueError("error: defense must be an integer")
         self.health = health
         self.attack_value = attack
         self.defense = defense
@@ -29,12 +29,12 @@ class EliteCard(Card, Combatable, Magical):
         game_state.setdefault("current_mana", 0)
         battlefield = game_state.get("battlefield")
         if not isinstance(battlefield, list):
-            return {"error": "battlefield must be a list"}
+            raise ValueError("error: battlefield must be a list")
         current_mana = game_state.get("current_mana")
         if not isinstance(current_mana, int):
-            return {"error": "current_mana must be an integer"}
+            raise ValueError("error: current_mana must be an integer")
         if not self.is_playable(current_mana):
-            return {"error": "current mana is not enough"}
+            raise ValueError("error: current mana is not enough")
 
         game_state["battlefield"].append(self)
         game_state["current_mana"] -= self.cost
@@ -48,7 +48,7 @@ class EliteCard(Card, Combatable, Magical):
     def attack(self: Self, target: "Card") -> dict:
         """attack another card"""
         if not target or not isinstance(target, Card):
-            return {"error": "the target must be a card"}
+            raise TypeError("error: the target must be a card")
         return {
             "attacker": self.name,
             "target": target.name,
@@ -59,7 +59,8 @@ class EliteCard(Card, Combatable, Magical):
     def defend(self: Self, incoming_damage: int) -> dict:
         """defend itself"""
         if not isinstance(incoming_damage, int) or incoming_damage < 0:
-            return {"error": "incoming damage must be a positive integer"}
+            raise ValueError("error: incoming damage must be "
+                             "a positive integer")
         damage_blocked = min(incoming_damage, self.defense)
         damage_taken = max(incoming_damage - self.defense, 0)
         self_alive = self.health - damage_taken
@@ -81,9 +82,9 @@ class EliteCard(Card, Combatable, Magical):
     def cast_spell(self: Self, spell_name: str, targets: list) -> dict:
         """cast a spell"""
         if not targets:
-            return {"error": "target list cannot be empty"}
+            raise ValueError("error: target list cannot be empty")
         if not spell_name:
-            return {"error": "spell name cannot be empty"}
+            raise ValueError("error: spell name cannot be empty")
         mana_cost = {"Fireball": 4, "Arcane Blast": 3, "Barrier": 2}
         mana_used = mana_cost.get(spell_name)
         self.mana_pool -= mana_used
@@ -97,7 +98,7 @@ class EliteCard(Card, Combatable, Magical):
     def channel_mana(self: Self, amount: int) -> dict:
         """channel the mana"""
         if not isinstance(amount, int) or amount <= 0:
-            return {"error": "amount must be a positive integer"}
+            raise ValueError("error: amount must be a positive integer")
         self.mana_pool += amount
         return {
             "channeled": amount,

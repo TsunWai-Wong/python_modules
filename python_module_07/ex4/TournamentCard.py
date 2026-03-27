@@ -27,12 +27,12 @@ class TournamentCard(Card, Combatable, Rankable):
         game_state.setdefault("current_mana", 0)
         battlefield = game_state.get("battlefield")
         if not isinstance(battlefield, list):
-            return {"error": "battlefield must be a list"}
+            raise ValueError("error: battlefield must be a list")
         current_mana = game_state.get("current_mana")
         if not isinstance(current_mana, int):
-            return {"error": "current_mana must be an integer"}
+            raise ValueError("error: current_mana must be an integer")
         if not self.is_playable(current_mana):
-            return {"error": "current mana is not enough"}
+            raise ValueError("error: current mana is not enough")
 
         game_state["battlefield"].append(self)
         game_state["current_mana"] -= self.cost
@@ -46,7 +46,7 @@ class TournamentCard(Card, Combatable, Rankable):
     def attack(self: Self, target: Card) -> dict:
         """attack another card"""
         if not target or not isinstance(target, Card):
-            return {"error": "the target must be a card"}
+            raise TypeError("error: the target must be a card")
         return {
             "attacker": self.name,
             "target": target.name,
@@ -56,7 +56,8 @@ class TournamentCard(Card, Combatable, Rankable):
     def defend(self: Self, incoming_damage: int) -> dict:
         """defend itself"""
         if not isinstance(incoming_damage, int) or incoming_damage < 0:
-            return {"error": "incoming damage must be a positive integer"}
+            raise ValueError("error: incoming damage must be "
+                             "a positive integer")
         damage_blocked = min(incoming_damage, self.defense)
         damage_taken = max(incoming_damage - self.defense, 0)
         self_alive = self.health - damage_taken
@@ -75,24 +76,24 @@ class TournamentCard(Card, Combatable, Rankable):
             "health": self.health,
         }
 
-    def calculate_rating(self) -> int:
+    def calculate_rating(self: Self) -> int:
         """calculate the current rating"""
         rating = self.base_rating + 16 * self.win_time - 16 * self.loss_time
         return max(rating, 0)
 
-    def update_wins(self, wins: int) -> None:
+    def update_wins(self: Self, wins: int) -> None:
         """update winning records"""
         if wins < 0:
             raise ValueError("error: wins must be positive")
         self.win_time += wins
 
-    def update_losses(self, losses: int) -> None:
+    def update_losses(self: Self, losses: int) -> None:
         """update lossing records"""
         if losses < 0:
             raise ValueError("error: losses must be positive")
         self.loss_time += losses
 
-    def get_rank_info(self) -> dict:
+    def get_rank_info(self: Self) -> dict:
         """get ranking information"""
         return {
             "rating": self.calculate_rating(),
@@ -100,7 +101,7 @@ class TournamentCard(Card, Combatable, Rankable):
             "losses": self.loss_time,
         }
 
-    def get_tournament_stats(self) -> dict:
+    def get_tournament_stats(self: Self) -> dict:
         """get tournament statistics"""
         info = self.get_card_info()
         info.update(self.get_rank_info())

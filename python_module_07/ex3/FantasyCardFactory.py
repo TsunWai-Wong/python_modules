@@ -1,4 +1,5 @@
 import random
+from typing import Self
 from ex0.Card import Card
 from ex0.CreatureCard import CreatureCard
 from ex1.SpellCard import SpellCard
@@ -8,7 +9,7 @@ from ex3.CardFactory import CardFactory
 
 class FantasyCardFactory(CardFactory):
     """interface of card factory"""
-    def __init__(self) -> None:
+    def __init__(self: Self) -> None:
         self._creature_templates = [
             ("Fire Dragon", 5, "Legendary", 7, 5),
             ("Goblin Warrior", 2, "Common", 2, 2),
@@ -22,7 +23,7 @@ class FantasyCardFactory(CardFactory):
             ("Ancient Staff", 4, "Legendary", 4, "+2 spell damage"),
         ]
 
-    def create_creature(self,
+    def create_creature(self: Self,
                         name_or_power: str | int | None = None) -> Card:
         """create creature card"""
         if isinstance(name_or_power, str):
@@ -43,7 +44,7 @@ class FantasyCardFactory(CardFactory):
         selected = random.choice(self._creature_templates)
         return CreatureCard(*selected)
 
-    def create_spell(self,
+    def create_spell(self: Self,
                      name_or_power: str | int | None = None) -> Card:
         """create spell card"""
         if isinstance(name_or_power, str):
@@ -61,7 +62,7 @@ class FantasyCardFactory(CardFactory):
         selected = random.choice(self._spell_templates)
         return SpellCard(*selected)
 
-    def create_artifact(self,
+    def create_artifact(self: Self,
                         name_or_power: str | int | None = None) -> Card:
         """create artifact card"""
         if isinstance(name_or_power, str):
@@ -79,7 +80,7 @@ class FantasyCardFactory(CardFactory):
         selected = random.choice(self._artifact_templates)
         return ArtifactCard(*selected)
 
-    def create_themed_deck(self, size: int) -> dict:
+    def create_themed_deck(self: Self, size: int) -> dict:
         """create themed deck"""
         result = {"theme": "fantasy", "cards": [], "size": 0}
         if size <= 0:
@@ -97,7 +98,7 @@ class FantasyCardFactory(CardFactory):
             result["size"] += 1
         return result
 
-    def get_supported_types(self) -> dict:
+    def get_supported_types(self: Self) -> dict:
         """get supported types"""
         return {
             "creatures": ["dragon", "goblin"],

@@ -1,3 +1,4 @@
+from typing import Self
 from ex0.CreatureCard import CreatureCard
 from ex1.SpellCard import SpellCard
 from ex3.GameStrategy import GameStrategy
@@ -6,7 +7,7 @@ from ex3.GameStrategy import GameStrategy
 class AggressiveStrategy(GameStrategy):
     """interface for game strategy"""
 
-    def execute_turn(self, hand: list, battlefield: list) -> dict:
+    def execute_turn(self: Self, hand: list, battlefield: list) -> dict:
         """execute the turn"""
         current_mana = 5
         game_state = {
@@ -42,11 +43,11 @@ class AggressiveStrategy(GameStrategy):
             "damage_dealt": damage_dealt
         }
 
-    def get_strategy_name(self) -> str:
+    def get_strategy_name(self: Self) -> str:
         """get strategy name"""
         return "AggressiveStrategy"
 
-    def prioritize_targets(self, available_targets: list) -> list:
+    def prioritize_targets(self: Self, available_targets: list) -> list:
         """prioritize targets (Enemy Player always comes first)"""
         prioritized = sorted(
             available_targets,

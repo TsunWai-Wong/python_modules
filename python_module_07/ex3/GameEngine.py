@@ -1,3 +1,4 @@
+from typing import Self
 from ex3.CardFactory import CardFactory
 from ex3.GameStrategy import GameStrategy
 
@@ -9,7 +10,7 @@ class GameEngine():
         self.turns_taken = 0
         self.cards_created = 0
 
-    def configure_engine(self, factory: CardFactory,
+    def configure_engine(self: Self, factory: CardFactory,
                          strategy: GameStrategy) -> None:
         """configure card factory and game strategy"""
         self.factory = factory
@@ -21,10 +22,10 @@ class GameEngine():
         ]
         self.cards_created = len(self.hand)
 
-    def simulate_turn(self) -> dict:
+    def simulate_turn(self: Self) -> dict:
         """simulate turn taking"""
         if self.factory is None or self.strategy is None:
-            return {"error": "Engine not configured"}
+            raise Exception("error: Engine not configured")
         battlefield = []
 
         self.strategy_result = self.strategy.execute_turn(self.hand,
@@ -37,7 +38,7 @@ class GameEngine():
             "actions": self.strategy_result
         }
 
-    def get_engine_status(self) -> dict:
+    def get_engine_status(self: Self) -> dict:
         """get engine status"""
         return {'turns_simulated': self.turns_taken,
                 'strategy_used': self.strategy.__class__.__name__,

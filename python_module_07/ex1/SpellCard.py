@@ -28,7 +28,7 @@ class SpellCard(Card):
             raise ValueError("Error: current mana is not available"
                              " in game state")
         if not self.is_playable(current_mana):
-            return {"error": "current mana is not enough"}
+            raise ValueError("error: current mana is not enough")
 
         effect_messages = {
             "damage": f"Deal {self.cost} damage to target",
@@ -46,11 +46,11 @@ class SpellCard(Card):
     def resolve_effect(self: Self, targets: list) -> dict:
         """resolve an effect"""
         if not targets:
-            return {"error": "no target is provided"}
+            raise ValueError("error: no target is provided")
 
         for target in targets:
             if not isinstance(target, CreatureCard):
-                return {"error": "spell can only be used on creature"}
+                raise TypeError("error: spell can only be used on creature")
 
         resolved: list[str] = []
 

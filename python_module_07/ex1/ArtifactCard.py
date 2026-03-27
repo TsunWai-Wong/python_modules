@@ -9,9 +9,9 @@ class ArtifactCard(Card):
         """initialize the artifact card"""
         super().__init__(name, cost, rarity)
         if not durability or durability <= 0:
-            return {"error": "durability must be non-negative integer"}
+            raise ValueError("error: durability must be non-negative integer")
         if not effect:
-            return {"error": "artifact effect is not provided"}
+            raise ValueError("error: artifact effect is not provided")
         self.durability = durability
         self.effect = effect
 
@@ -22,7 +22,7 @@ class ArtifactCard(Card):
             raise ValueError("Error: current mana is not available"
                              " in game state")
         if not self.is_playable(current_mana):
-            return {"error": "current mana is not enough"}
+            raise ValueError("error: current mana is not enough")
 
         game_state["current_mana"] -= self.cost
         game_state.setdefault("artifacts", [])
@@ -37,7 +37,7 @@ class ArtifactCard(Card):
     def activate_ability(self: Self) -> dict:
         """activate the ability"""
         if self.durability <= 0:
-            return {"error": "Artifact is destroyed"}
+            raise ValueError("error: Artifact is destroyed")
 
         self.durability -= 1
         return {
