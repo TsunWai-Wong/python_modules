@@ -1,0 +1,15 @@
+[project]
+name = "ex01"
+version = "1.0.0"
+dependencies = [
+    "pandas>=2.2.0",
+    "numpy>=2.4.4",
+    "matplotlib>=3.7.2"
+]
+requires-python = ">=3.13"
+authors = [
+  {name = "Tsun Wai Wong", email = "abc@abc.com"}
+]
+
+[tool.poetry]
+package-mode = false
