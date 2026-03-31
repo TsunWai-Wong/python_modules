@@ -8,24 +8,25 @@ def loading() -> None:
         print(f"[OK] pandas ({pd.__version__}) - Data manipulation ready")
     except ImportError:
         dependencies_ready = False
-        print(f"[NOK] pandas is not found")
+        print("[NOK] pandas is not found")
     try:
         import numpy as np
-        print(f"[OK] numpy ({np.__version__}) - Numeric data manipulation ready")
+        print(f"[OK] numpy ({np.__version__}) - "
+              "Numeric data manipulation ready")
     except ImportError:
         dependencies_ready = False
-        print(f"[NOK] numpy is not found")
+        print("[NOK] numpy is not found")
     try:
         import matplotlib.pyplot as plt
         print("[OK] matplotlib (3.7.2) - Visualization ready")
     except ImportError:
         dependencies_ready = False
-        print(f"[NOK] matplotlib is not found")
+        print("[NOK] matplotlib is not found")
     if not dependencies_ready:
         # for uninstall
         # pip uninstall -r requirements.txt
         # poetry remove <package-name>
-        print(f"""
+        print("""
 Some dependencies are missing.
 Please install it first with either one of the following methods:
 
@@ -52,14 +53,14 @@ poetry run python loading.py
         plt.xlabel("Index")
         plt.ylabel("Cumulative Random Value")
         plt.tight_layout()
-        plt.savefig("analysis.png")
+        plt.savefig("matrix_analysis.png")
         print("\nAnalysis complete!")
-        print("\nResults saved to: matrix\_analysis.png}")
+        print("\nResults saved to: matrix_analysis.png}")
         plt.show()
 
     except Exception as e:
         print(e)
-        
-        
+
+
 if __name__ == "__main__":
     loading()

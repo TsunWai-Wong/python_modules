@@ -16,9 +16,10 @@ def hardcoded_secrets() -> bool:
 def oracle() -> None:
     print("\nORACLE STATUS: Reading the Matrix...")
     try:
-        from dotenv import load_dotenv  
+        from dotenv import load_dotenv
     except ImportError:
-        print(f"dot-env is not installed, please use: pip install python-dotenv")
+        print("dot-env is not installed, please use: "
+              "pip install python-dotenv")
         exit()
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +37,8 @@ def oracle() -> None:
     database_url = os.getenv("DATABASE_URL")
     if not database_url:
         missing_variables.append("DATABASE_URL")
-    print(f"Database: {"Connected to local instance" if database_url else 'not found'}")
+    print(f"Database: {"Connected to local instance"
+                       if database_url else 'not found'}")
     api_key = os.getenv("API_KEY")
     if not api_key:
         missing_variables.append("API_KEY")
@@ -53,7 +55,7 @@ def oracle() -> None:
     if missing_variables:
         print("Some environment variables are not found: "
               f"{', '.join(missing_variables)}")
-        
+
     print("\nEnvironment security check:")
     if hardcoded_secrets():
         print("[NOK] Some hardcoded secrets detected")
