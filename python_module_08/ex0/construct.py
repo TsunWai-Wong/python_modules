@@ -7,8 +7,8 @@ def construct() -> None:
     try:
         print("\nMATRIX STATUS: You're still plugged in")
         print(f"\nCurrent Python: {sys.executable}")
-        in_virtual_env =  sys.prefix != sys.base_prefix or hasattr(sys, 'real_prefix')
-
+        in_virtual_env = (sys.prefix != sys.base_prefix or
+                          hasattr(sys, 'real_prefix'))
 
         if not in_virtual_env:
             print("Virtual Environment: None detected")
