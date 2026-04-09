@@ -1,4 +1,4 @@
-from typing import Callable
+from typing import Callable, Any
 
 
 def mage_counter() -> Callable:
@@ -20,9 +20,26 @@ def spell_accumulator(initial_power: int) -> Callable:
 
 
 def enchantment_factory(enchantment_type: str) -> Callable:
-    pass
+    factory_type = ""
+    def factory(item_name: str) -> str:
+        nonlocal factory_type
+        factory_type = enchantment_type
+        return f"{factory_type} {item_name}"
+    return factory
+
+
 def memory_vault() -> dict[str, Callable]:
-    pass
+    memory = {}
+    def store(key: str, value: Any) -> Any:
+        nonlocal memory
+        memory.update({key: value})
+        return value
+    def recall(key: str) -> Any:
+        if key in memory:
+            return memory.get(key)
+        return "Memory not found"
+    return {"store": store, "recall": recall}
+
 
 def main() -> None:
     print("Testing mage counter...")
@@ -38,6 +55,17 @@ def main() -> None:
     accumulator_b = spell_accumulator(100)
     print(f"Base 100, add 30: {accumulator_a(30)}")
 
-    
+    print("\nTesting enchantment factory...")
+    factory_a = enchantment_factory("Flaming")
+    print(factory_a("Sword"))
+    factory_b = enchantment_factory("Frozen")
+    print(factory_b("Shield"))
+
+    print("\nTesting memory vault...")
+    memory_functions = memory_vault()
+    print(f"Store 'secret' = {memory_functions['store']('secret', 42)}")
+    print(f"Recall 'secret': {memory_functions['recall']('secret')}")
+    print(f"Recall 'unknown': {memory_functions['recall']('unknown')}")
+
 if __name__ == "__main__":
     main()
