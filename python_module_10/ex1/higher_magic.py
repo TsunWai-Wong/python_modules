@@ -3,6 +3,7 @@ from typing import Callable
 # What makes functions "first-class citizens" in Python?
 # functions can also be treated like any other variables (e.g. string, list)
 
+
 def fireball(target: str, power: int) -> str:
     return f"Fireball hits {target} for {power} HP"
 
@@ -15,6 +16,7 @@ def spell_combiner(spell1: Callable, spell2: Callable) -> Callable:
     def combiner(target: str, power: int) -> tuple:
         return spell1(target, power), spell2(target, power)
     return combiner
+
 
 def power_amplifier(base_spell: Callable, multiplier: int) -> Callable:
     def amplifier(target: str, power: int) -> str:
@@ -43,14 +45,16 @@ def main() -> None:
 
     print("\nTesting power amplifier...")
     amplified = power_amplifier(heal, 3)
-    print(f"Original: {heal('Dragon', 10)}, Amplified: {amplified('Dragon', 10)}")
+    print(f"Original: {heal('Dragon', 10)}, "
+          f"Amplified: {amplified('Dragon', 10)}")
 
     print("\nTesting conditional caster...")
+
     def match_condition(target: str, power: int) -> bool:
-        return target == "Dragon" and power >=50
+        return target == "Dragon" and power >= 50
     caster = conditional_caster(match_condition, heal)
     print(caster("Dragon", 60))
-    
+
     print("\nTesting spell sequence...")
     sequence = spell_sequence([fireball, heal, fireball])
     print(sequence("Dragon", 60))

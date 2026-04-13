@@ -1,4 +1,4 @@
-from functools import reduce, partial, wraps, lru_cache, singledispatch
+from functools import reduce, partial, lru_cache, singledispatch
 from operator import add, mul
 from typing import Callable, Any
 
@@ -19,10 +19,11 @@ def spell_reducer(spells: list[int], operation: str) -> int:
 
 
 def partial_enchanter(base_enchantment: Callable) -> dict[str, Callable]:
-    create_fire = partial(base_enchantment, power=50, element="fire")
-    create_water = partial(base_enchantment, power=50, element="water")
-    create_air = partial(base_enchantment, power=50, element="air")
-    return {"create_fire": create_fire, "create_water": create_water, "create_air": create_air}
+    fire_enchant = partial(base_enchantment, power=50, element="fire")
+    water_enchant = partial(base_enchantment, power=50, element="water")
+    air_enchant = partial(base_enchantment, power=50, element="air")
+    return {"fire_enchant": fire_enchant, "water_enchant": water_enchant,
+            "air_enchant": air_enchant}
 
 
 @lru_cache
@@ -38,22 +39,21 @@ def memoized_fibonacci(n: int) -> int:
 def spell_dispatcher() -> Callable[[Any], str]:
     @singledispatch
     def cast(spell: Any) -> str:
-        return f"Unknown spell type"
+        return "Unknown spell type"
 
     @cast.register(int)
     def _(damage_spell: int) -> str:
         return f"Damage spell: {damage_spell} damage"
-    
+
     @cast.register(str)
     def _(enchantment: str) -> str:
         return f"Enchantment: {enchantment}"
-    
+
     @cast.register(list)
     def _(multi_cast: list) -> str:
         return f"Multi-cast: {len(multi_cast)} spells"
-    
-    return cast
 
+    return cast
 
 
 def main() -> None:
@@ -70,9 +70,9 @@ def main() -> None:
         def base_function(power: int, element: str, target: str) -> str:
             return f"Creates {element} element for {target} with {power} HP"
         enchanted_functions = partial_enchanter(base_function)
-        print(enchanted_functions["create_fire"](target="Dragon"))
-        print(enchanted_functions["create_water"](target="Dragon"))
-        print(enchanted_functions["create_air"](target="Dragon"))
+        print(enchanted_functions["fire_enchant"](target="Dragon"))
+        print(enchanted_functions["water_enchant"](target="Dragon"))
+        print(enchanted_functions["air_enchant"](target="Dragon"))
     except Exception as e:
         print(e)
 
