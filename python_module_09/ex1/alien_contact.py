@@ -16,7 +16,7 @@ class AlienContact(BaseModel):
     """class of alien contact"""
     contact_id: str = Field(min_length=5, max_length=15)
     timestamp: datetime
-    location: str = Field(min_length=3, max_length=300)
+    location: str = Field(min_length=3, max_length=100)
     contact_type: ContactType
     signal_strength: float = Field(ge=0.0, le=10.0)
     duration_minutes: int = Field(ge=1, le=1440)
