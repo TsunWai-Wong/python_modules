@@ -39,25 +39,29 @@ def spell_sequence(spells: list[Callable]) -> Callable:
 
 
 def main() -> None:
-    print("\nTesting spell combiner...")
-    combined = spell_combiner(fireball, heal)
-    print(f'Combined spell result: {", ".join(combined("Dragon", 5))}')
+    try:
+        print("\nTesting spell combiner...")
+        combined = spell_combiner(fireball, heal)
+        print(f'Combined spell result: {", ".join(combined("Dragon", 5))}')
 
-    print("\nTesting power amplifier...")
-    amplified = power_amplifier(heal, 3)
-    print(f"Original: {heal('Dragon', 10)}, "
-          f"Amplified: {amplified('Dragon', 10)}")
+        print("\nTesting power amplifier...")
+        amplified = power_amplifier(heal, 3)
+        print(f"Original: {heal('Dragon', 10)}, "
+              f"Amplified: {amplified('Dragon', 10)}")
 
-    print("\nTesting conditional caster...")
+        print("\nTesting conditional caster...")
 
-    def match_condition(target: str, power: int) -> bool:
-        return target == "Dragon" and power >= 50
-    caster = conditional_caster(match_condition, heal)
-    print(caster("Dragon", 60))
+        def match_condition(target: str, power: int) -> bool:
+            return target == "Dragon" and power >= 50
+        caster = conditional_caster(match_condition, heal)
+        print(caster("Dragon", 60))
 
-    print("\nTesting spell sequence...")
-    sequence = spell_sequence([fireball, heal, fireball])
-    print(sequence("Dragon", 60))
+        print("\nTesting spell sequence...")
+        sequence = spell_sequence([fireball, heal, fireball])
+        print(sequence("Dragon", 60))
+
+    except Exception as e:
+        print(e)
 
 
 if __name__ == "__main__":

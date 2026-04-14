@@ -65,6 +65,7 @@ def main() -> None:
 
         print("\nTesting mage stats")
         print(mage_stats(mages))
+
     except Exception as e:
         print(e)
 

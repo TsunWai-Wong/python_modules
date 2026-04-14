@@ -55,7 +55,7 @@ def retry_spell(max_attempts: int) -> callable:
 class MageGuild:
     @staticmethod
     def validate_mage_name(name: str) -> bool:
-        if len(name) >= 3 and name.isalnum():
+        if len(name) >= 3 and name.replace(" ", "").isalpha():
             return True
         return False
 
@@ -65,43 +65,46 @@ class MageGuild:
 
 
 def main() -> None:
+    try:
+        print("Testing spell timer...")
 
-    print("Testing spell timer...")
+        # fireball = spell_timer(fireball)
+        @spell_timer
+        def fireball(spell_name: str) -> str:
+            time.sleep(0.101)
+            return f"Result: {spell_name} cast!"
+        print(fireball("Fireball"))
 
-    # fireball = spell_timer(fireball)
-    @spell_timer
-    def fireball(spell_name: str) -> str:
-        time.sleep(0.101)
-        return f"Result: {spell_name} cast!"
-    print(fireball("Fireball"))
+        print("\nTesting power validator...")
 
-    print("\nTesting power validator...")
+        # using power_validator decorator factory
+        # spell = power_validator(10)(spell)
+        @power_validator(min_power=10)
+        def ice_lance(power: int) -> str:
+            return f"Cast ice lance with {power} power"
+        print(ice_lance(10))
 
-    # using power_validator decorator factory
-    # spell = power_validator(10)(spell)
-    @power_validator(min_power=10)
-    def ice_lance(power: int) -> str:
-        return f"Cast ice lance with {power} power"
-    print(ice_lance(10))
+        print("\nTesting retrying spell...")
+        attempt_count = {"n": 0}
 
-    print("\nTesting retrying spell...")
-    attempt_count = {"n": 0}
+        @retry_spell(max_attempts=3)
+        def unstable_spell() -> str:
+            attempt_count["n"] += 1
+            if attempt_count["n"] < 3:
+                raise RuntimeError("Spell failed!")
+            return "Spell succeeded!"
 
-    @retry_spell(max_attempts=3)
-    def unstable_spell() -> str:
-        attempt_count["n"] += 1
-        if attempt_count["n"] < 3:
-            raise RuntimeError("Spell failed!")
-        return "Spell succeeded!"
+        print(unstable_spell())
 
-    print(unstable_spell())
+        print("\nTesting MageGuild...")
+        mage = MageGuild()
+        print(mage.validate_mage_name("Fireball"))
+        print(mage.validate_mage_name("ma"))
+        print(mage.cast_spell("Lightning", 15))
+        print(mage.cast_spell("Lightning", 9))
 
-    print("\nTesting MageGuild...")
-    mage = MageGuild()
-    print(mage.validate_mage_name("Fireball"))
-    print(mage.validate_mage_name("ma"))
-    print(mage.cast_spell("Lightning", 15))
-    print(mage.cast_spell("Lightning", 9))
+    except Exception as e:
+        print(e)
 
 
 if __name__ == "__main__":
